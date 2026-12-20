@@ -34,14 +34,12 @@ RESOURCES_DATA = [
 
 
 def planet_generator():
-    """Генератор планет, що повертає випадковий об'єкт Planet через yield."""
     while True:
         data = random.choice(PLANETS_DATA)
         yield Planet(*data)
 
 
 def resource_generator():
-    """Генератор ресурсів, що повертає випадковий об'єкт Resource через yield."""
     while True:
         data = random.choice(RESOURCES_DATA)
         yield Resource(*data)

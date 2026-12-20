@@ -1,6 +1,6 @@
 from analytics import print_expedition_report
 from expedition import Expedition
-from ships import SHIP_TYPES, create_ship
+from ships import create_ship
 
 
 def main():
@@ -8,18 +8,19 @@ def main():
     if not ship_name:
         ship_name = "Explorer"
 
-    print("\nChoose spaceship type:")
-    for key, ship_cls in SHIP_TYPES.items():
-        print(f"{key}. {ship_cls.__name__}")
+    print("Choose spaceship type:")
+    print("1. Scout (HP: 80, Fuel: 150, Cargo: 50, Fuel/travel: 10)")
+    print("2. CargoShip (HP: 150, Fuel: 100, Cargo: 200, Fuel/travel: 20)")
+    print("3. ResearchShip (HP: 100, Fuel: 120, Cargo: 100, Fuel/travel: 15)")
 
     ship = None
     while ship is None:
-        choice = input("\nSelect spaceship (1-8): ").strip()
+        choice = input("Select spaceship: ").strip()
         ship = create_ship(choice, ship_name)
         if ship is None:
-            print("Invalid choice. Please enter a number from 1 to 8.")
+            print("Invalid choice. Please enter 1, 2, or 3.")
 
-    print(f"\n{ship.__class__.__name__} '{ship.name}' created!")
+    print(f"{ship.__class__.__name__} {ship.name} created!")
     print(ship)
 
     expedition = Expedition(ship)

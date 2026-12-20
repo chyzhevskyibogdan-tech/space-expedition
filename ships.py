@@ -1,4 +1,3 @@
-from __future__ import annotations
 from resources import CargoHold
 
 
@@ -54,12 +53,10 @@ class SpaceShip:
         return self.hp > 0
 
     def special(self) -> str:
-        """Поліморфний метод, який перевизначається в кожному підкласі."""
         raise NotImplementedError("Subclasses must implement special()")
 
     def __str__(self) -> str:
         return (
-            f"[{self.__class__.__name__}] {self.name} | "
             f"HP: {self.hp}/{self.max_hp} | "
             f"Fuel: {self.fuel}/{self.max_fuel} | "
             f"Cargo: {self.cargo.get_total_weight()}/{self.capacity}"
@@ -78,7 +75,7 @@ class Scout(SpaceShip):
             return "Special ability is not available yet. Travel first!"
         self.refuel(15)
         self.special_available = False
-        return f"Scout ability used! Solar sails restored 15 fuel ({self.fuel}/{self.max_fuel})."
+        return f"Scout ability used! Restored 15 fuel. Current fuel: {self.fuel}/{self.max_fuel}."
 
 
 class CargoShip(SpaceShip):
@@ -90,7 +87,7 @@ class CargoShip(SpaceShip):
             return "Special ability is not available yet. Travel first!"
         self.capacity += 10
         self.special_available = False
-        return f"CargoShip ability used! Cargo hold expanded by +10 (New capacity: {self.capacity})."
+        return f"CargoShip ability used! Capacity increased by 10. New capacity: {self.capacity}."
 
 
 class ResearchShip(SpaceShip):
@@ -102,82 +99,13 @@ class ResearchShip(SpaceShip):
             return "Special ability is not available yet. Travel first!"
         self.research_points += 20
         self.special_available = False
-        return f"ResearchShip ability used! Deep scan earned +20 RP (Total RP: {self.research_points})."
-
-
-class RepairFrigate(SpaceShip):
-    def __init__(self, name: str):
-        super().__init__(name=name, max_hp=140, max_fuel=110, capacity=90, fuel_cost=15)
-
-    def special(self) -> str:
-        if not self.special_available:
-            return "Special ability is not available yet. Travel first!"
-        self.repair(25)
-        self.special_available = False
-        return f"RepairFrigate ability used! Nano-drones repaired 25 HP ({self.hp}/{self.max_hp})."
-
-
-class BattleCruiser(SpaceShip):
-    def __init__(self, name: str):
-        super().__init__(name=name, max_hp=200, max_fuel=90, capacity=80, fuel_cost=25)
-
-    def special(self) -> str:
-        if not self.special_available:
-            return "Special ability is not available yet. Travel first!"
-        self.max_hp += 15
-        self.repair(15)
-        self.special_available = False
-        return f"BattleCruiser ability used! Armor reinforced (+15 max HP: {self.hp}/{self.max_hp})."
-
-
-class Tanker(SpaceShip):
-    def __init__(self, name: str):
-        super().__init__(name=name, max_hp=130, max_fuel=250, capacity=120, fuel_cost=18)
-
-    def special(self) -> str:
-        if not self.special_available:
-            return "Special ability is not available yet. Travel first!"
-        self.refuel(40)
-        self.special_available = False
-        return f"Tanker ability used! Fuel synthesizer produced 40 fuel ({self.fuel}/{self.max_fuel})."
-
-
-class Interceptor(SpaceShip):
-    def __init__(self, name: str):
-        super().__init__(name=name, max_hp=70, max_fuel=130, capacity=40, fuel_cost=12)
-
-    def special(self) -> str:
-        if not self.special_available:
-            return "Special ability is not available yet. Travel first!"
-        self.fuel_cost = max(5, self.fuel_cost - 2)
-        self.special_available = False
-        return f"Interceptor ability used! Engine tuned, fuel cost reduced to {self.fuel_cost}."
-
-
-class Flagship(SpaceShip):
-    def __init__(self, name: str):
-        super().__init__(name=name, max_hp=150, max_fuel=150, capacity=150, fuel_cost=18)
-
-    def special(self) -> str:
-        if not self.special_available:
-            return "Special ability is not available yet. Travel first!"
-        self.repair(10)
-        self.refuel(10)
-        self.capacity += 5
-        self.research_points += 10
-        self.special_available = False
-        return "Flagship ability used! All systems boosted (+10 HP, +10 fuel, +5 capacity, +10 RP)."
+        return f"ResearchShip ability used! Earned 20 extra research points. Total RP: {self.research_points}."
 
 
 SHIP_TYPES = {
     "1": Scout,
     "2": CargoShip,
     "3": ResearchShip,
-    "4": RepairFrigate,
-    "5": BattleCruiser,
-    "6": Tanker,
-    "7": Interceptor,
-    "8": Flagship,
 }
 
 

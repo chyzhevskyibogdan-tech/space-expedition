@@ -1,4 +1,3 @@
-from __future__ import annotations
 import random
 from decorators import log_action, timer
 from planets import Planet, planet_generator, resource_generator
@@ -63,7 +62,6 @@ class Expedition:
 
         print(f"Research points earned: {self.current_planet.research_points}")
 
-    @log_action
     def use_usable_resource(self) -> None:
         usable_items = [
             item for item in self.ship.cargo.items

@@ -1,23 +1,27 @@
 import functools
 import time
 
-
 def log_action(func):
+    call_count = 0
+
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
-        print(f"[LOG] Starting {func.__name__}")
-        result = func(*args, **kwargs)
-        print(f"[LOG] Finished {func.__name__}")
-        return result
-    return wrapper
+        nonlocal call_count
+        call_count += 1
+        print(f"[ACTION #{call_count}] Executing '{func.__name__}'...")
+        outcome = func(*args, **kwargs)
+        print(f"[ACTION #{call_count}] '{func.__name__}' completed.")
+        return outcome
 
+    return wrapper
 
 def timer(func):
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
-        start_time = time.perf_counter()
-        result = func(*args, **kwargs)
-        end_time = time.perf_counter()
-        print(f"[TIMER] Execution time: {end_time - start_time:.4f} seconds")
-        return result
+        t_start = time.perf_counter()
+        outcome = func(*args, **kwargs)
+        elapsed = time.perf_counter() - t_start
+        print(f"[PERFORMANCE] '{func.__name__}' finished in {elapsed:.5f} sec.")
+        return outcome
+
     return wrapper
